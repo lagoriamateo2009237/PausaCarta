@@ -55,19 +55,19 @@ function SelectorProductos({ mesa, agregar, quitar }) {
           </button>
         ))}
       </div>
-      <div className="mt-3 max-h-72 overflow-y-auto overflow-x-clip rounded-2xl bg-papel/55 p-1.5 ring-1 ring-espresso/5">
+      <div className="mt-3 max-h-72 overflow-y-auto rounded-2xl bg-papel/55 p-1.5 ring-1 ring-espresso/5">
         {lista.map((i) => (
-          <div key={i.nombre} className="flex items-center gap-2.5 rounded-xl px-2 py-2 transition hover:bg-white sm:px-2.5">
+          <div key={i.nombre} className="flex items-center gap-2 rounded-xl px-1.5 py-2 transition hover:bg-white sm:gap-2.5 sm:px-2.5">
             {i.img ? (
-              <img src={i.img} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+              <img src={i.img} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11" />
             ) : (
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage-100 font-display text-xs text-sage-600">P</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sage-100 font-display text-xs text-sage-600 sm:h-11 sm:w-11">P</span>
             )}
-            <div className="min-w-0 flex-1 pr-1">
+            <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-espresso">{i.nombre}</p>
               <p className="text-[11px] text-carbon/50">{fmtPrecio(i.precio)}</p>
             </div>
-            <div className="ml-auto flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
               {cant(i.nombre) > 0 && (
                 <>
                   <button onClick={() => quitar(i.nombre)} aria-label={`quitar ${i.nombre}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-espresso ring-1 ring-espresso/15 shadow-sm transition hover:bg-sage-100 active:bg-sage-200">
@@ -169,7 +169,7 @@ export default function MesaPanel({ mesa, h, onClose, onCobrada }) {
         {mesa.estado !== 'libre' && <p className="mt-2 text-xs text-sage-200/70">Abierta hace {haceMin(mesa.abiertaEn)} · {n} {n === 1 ? 'producto' : 'productos'}</p>}
       </div>
 
-      <div className="flex-1 overflow-y-auto overflow-x-clip px-5 py-5 sm:px-6">
+      <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
         {mesa.estado === 'libre' ? (
           <div className="py-12 text-center">
             <span className="font-display text-7xl font-light text-sage-100">{String(mesa.id).padStart(2, '0')}</span>

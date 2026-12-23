@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "project": {
+    "name": "pausa-carta",
+    "productType": null,
+    "stack": [
+      "react",
+      "tailwind-v4",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [],
+    "assets": [],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "--color-sage-50": {
+        "value": "#f3f5f0",
+        "source": "src/index.css"
+      },
+      "--color-sage-100": {
+        "value": "#e8ece3",
+        "source": "src/index.css"
+      },
+      "--color-sage-200": {
+        "value": "#d4dacd",
+        "source": "src/index.css"
+      },
+      "--color-sage-300": {
+        "value": "#b3bfa9",
+        "source": "src/index.css"
+      },
+      "--color-sage-400": {
+        "value": "#9aa692",
+        "source": "src/index.css"
+      },
+      "--color-sage-500": {
+        "value": "#7e8a75",
+        "source": "src/index.css"
+      },
+      "--color-sage-600": {
+        "value": "#6c7860",
+        "source": "src/index.css"
+      },
+      "--color-sage-700": {
+        "value": "#55604c",
+        "source": "src/index.css"
+      },
+      "--color-sage-800": {
+        "value": "#3f4838",
+        "source": "src/index.css"
+      },
+      "--color-sage-900": {
+        "value": "#2d3427",
+        "source": "src/index.css"
+      },
+      "--color-crema": {
+        "value": "#faf7f1",
+        "source": "src/index.css"
+      },
+      "--color-papel": {
+        "value": "#f1ece2",
+        "source": "src/index.css"
+      },
+      "--color-lino": {
+        "value": "#e5ddcf",
+        "source": "src/index.css"
+      },
+      "--color-espresso": {
+        "value": "#26241f",
+        "source": "src/index.css"
+      },
+      "--color-carbon": {
+        "value": "#37342e",
+        "source": "src/index.css"
+      },
+      "--color-caramelo": {
+        "value": "#b9862f",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {
+      "--font-display": {
+        "value": "\"Sora\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/index.css"
+      },
+      "--font-body": {
+        "value": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+        "source": "src/index.css"
+      },
+      "--font-hand": {
+        "value": "\"Caveat\", cursive",
+        "source": "src/index.css"
+      }
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "date": "2026-12-23",
+      "area": "hero",
+      "choice": "Scroll Morph Hero de 21st (id 9583)",
+      "reference": "https://21st.dev/@prashantsom75/components/scroll-morph-hero",
+      "implementation": "Adaptación con scroll real: fachada → mazo de 12 fotos PAUSA → círculo → arco inferior. Sin scroll virtual ni bloqueo de rueda; reduced motion estático."
+    },
+    {
+      "date": "2026-12-23",
+      "area": "hero",
+      "choice": "Video cinematográfico de matcha (Pexels 8295303)",
+      "reference": "https://www.pexels.com/video/a-person-pouring-matcha-drink-8295303/",
+      "implementation": "Reemplaza Scroll Morph por video real 1080x1920, 9.94s, 30fps (~6 MB). Una sola transformación de shrink + border radius ligada al scroll; poster estático con reduced motion."
+    },
+    {
+      "date": "2026-12-23",
+      "area": "hero-exit",
+      "choice": "Apertura de puertas cinematográfica",
+      "implementation": "El video se divide en dos mitades que se abren hacia los costados con useScroll/useTransform y leve zoom/parallax. Dos videos sincronizados cada 1,5s; poster estático con reduced motion."
+    },
+    {
+      "date": "2026-12-23",
+      "area": "hero-exit",
+      "choice": "Hero Scrub de 21st (id 12213)",
+      "reference": "https://21st.dev/@jean.duthil13/components/hero-scrub",
+      "implementation": "Zoom inmersivo del video hasta 1,38 + títulos PAU/SA separados a los costados + fade final hacia Favoritos. Un solo video HTML5, sin GSAP/canvas; reduced motion estático."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-23T03:37:49.557Z"
+}

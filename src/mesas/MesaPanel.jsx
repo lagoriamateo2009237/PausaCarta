@@ -55,7 +55,7 @@ function SelectorProductos({ mesa, agregar, quitar }) {
           </button>
         ))}
       </div>
-      <div className="mt-3 max-h-72 overflow-y-auto rounded-2xl bg-papel/55 p-1.5 ring-1 ring-espresso/5">
+      <div className="mt-3 max-h-72 overflow-y-auto overflow-x-clip rounded-2xl bg-papel/55 p-1.5 ring-1 ring-espresso/5">
         {lista.map((i) => (
           <div key={i.nombre} className="flex items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-white">
             {i.img ? (
@@ -169,7 +169,7 @@ export default function MesaPanel({ mesa, h, onClose, onCobrada }) {
         {mesa.estado !== 'libre' && <p className="mt-2 text-xs text-sage-200/70">Abierta hace {haceMin(mesa.abiertaEn)} · {n} {n === 1 ? 'producto' : 'productos'}</p>}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+      <div className="flex-1 overflow-y-auto overflow-x-clip px-5 py-5 sm:px-6">
         {mesa.estado === 'libre' ? (
           <div className="py-12 text-center">
             <span className="font-display text-7xl font-light text-sage-100">{String(mesa.id).padStart(2, '0')}</span>

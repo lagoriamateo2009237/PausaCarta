@@ -4,6 +4,22 @@ import { ITEMS, CATEGORIAS, fmtPrecio } from '../data/menu.js'
 import Modal from './Modal.jsx'
 import { totalMesa, cantItems, fmt, haceMin, montoDescuento, textoDescuento } from './useMesas.js'
 
+function IconoMenos() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+      <path d="M5 12h14" />
+    </svg>
+  )
+}
+
+function IconoMas() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  )
+}
+
 function SelectorProductos({ mesa, agregar, quitar }) {
   const [q, setQ] = useState('')
   const [cat, setCat] = useState('todas')
@@ -23,7 +39,7 @@ function SelectorProductos({ mesa, agregar, quitar }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar en la carta…"
           aria-label="Buscar producto para la comanda"
-          className="w-full bg-transparent text-base focus:outline-none"
+          className="w-full rounded-md bg-transparent text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
         />
       </label>
       <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
@@ -51,14 +67,18 @@ function SelectorProductos({ mesa, agregar, quitar }) {
               <p className="truncate text-sm font-medium text-espresso">{i.nombre}</p>
               <p className="text-[11px] text-carbon/50">{fmtPrecio(i.precio)}</p>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1">
               {cant(i.nombre) > 0 && (
                 <>
-                  <button onClick={() => quitar(i.nombre)} aria-label={`quitar ${i.nombre}`} className="h-8 w-8 rounded-full bg-white text-espresso ring-1 ring-espresso/10">−</button>
-                  <span className="w-5 text-center font-display text-sm font-semibold">{cant(i.nombre)}</span>
+                  <button onClick={() => quitar(i.nombre)} aria-label={`quitar ${i.nombre}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-espresso ring-1 ring-espresso/15 shadow-sm transition hover:bg-sage-100 active:bg-sage-200">
+                    <IconoMenos />
+                  </button>
+                  <span className="w-6 shrink-0 text-center font-display text-sm font-semibold tabular-nums text-espresso">{cant(i.nombre)}</span>
                 </>
               )}
-              <motion.button whileTap={{ scale: 0.85 }} onClick={() => agregar(i.nombre, i.precio)} aria-label={`agregar ${i.nombre}`} className="h-8 w-8 rounded-full bg-sage-700 text-lg text-crema">+</motion.button>
+              <motion.button whileTap={{ scale: 0.9 }} onClick={() => agregar(i.nombre, i.precio)} aria-label={`agregar ${i.nombre}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-700 text-crema shadow-sm transition hover:bg-sage-600 active:bg-sage-800">
+                <IconoMas />
+              </motion.button>
             </div>
           </div>
         ))}
@@ -84,7 +104,7 @@ function SelectorDescuento({ descuento, setDescuento, subtotal }) {
           value={descuento.tipo}
           onChange={(e) => cambiarTipo(e.target.value)}
           aria-label="Tipo de descuento"
-          className="min-w-0 flex-1 rounded-xl border-0 bg-white px-3 py-2.5 text-base ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
+          className="min-w-0 flex-1 rounded-xl border-0 bg-white px-3 py-2.5 text-base ring-1 ring-espresso/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
         >
           <option value="ninguno">Sin descuento</option>
           <option value="porcentaje">Porcentaje (%)</option>
@@ -99,7 +119,7 @@ function SelectorDescuento({ descuento, setDescuento, subtotal }) {
             onChange={(e) => setDescuento({ ...descuento, valor: e.target.value })}
             placeholder={descuento.tipo === 'porcentaje' ? '10' : '5000'}
             aria-label="Valor del descuento"
-            className="w-28 rounded-xl border-0 bg-white px-3 py-2.5 text-right font-display text-base ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
+            className="w-28 rounded-xl border-0 bg-white px-3 py-2.5 text-right font-display text-base ring-1 ring-espresso/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-500"
           />
         )}
       </div>
@@ -173,10 +193,12 @@ export default function MesaPanel({ mesa, h, onClose, onCobrada }) {
                   <AnimatePresence initial={false}>
                     {mesa.items.map((i) => (
                       <motion.li layout key={i.nombre} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className="flex items-center justify-between gap-3 py-2.5">
-                        <span className="text-sm text-espresso"><b className="mr-1.5 font-display text-sage-700">{i.cant}×</b>{i.nombre}</span>
-                        <span className="flex items-center gap-2.5">
-                          <span className="font-display text-sm text-espresso/80">{fmt(i.precio * i.cant)}</span>
-                          <button onClick={() => h.quitar(mesa.id, i.nombre)} className="h-7 w-7 rounded-full bg-papel text-xs text-espresso/50 transition hover:bg-sage-200" aria-label={`quitar-comanda ${i.nombre}`}>−</button>
+                        <span className="min-w-0 flex-1 text-sm text-espresso"><b className="mr-1.5 font-display text-sage-700">{i.cant}×</b><span className="truncate">{i.nombre}</span></span>
+                        <span className="flex shrink-0 items-center gap-2.5">
+                          <span className="font-display text-sm text-espresso/80 tabular-nums">{fmt(i.precio * i.cant)}</span>
+                          <button onClick={() => h.quitar(mesa.id, i.nombre)} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-papel text-espresso/60 ring-1 ring-espresso/10 transition hover:bg-sage-200 active:bg-sage-300" aria-label={`quitar-comanda ${i.nombre}`}>
+                            <IconoMenos />
+                          </button>
                         </span>
                       </motion.li>
                     ))}

@@ -23,7 +23,7 @@ function SelectorProductos({ mesa, agregar, quitar }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Buscar en la carta…"
           aria-label="Buscar producto para la comanda"
-          className="w-full bg-transparent text-sm focus:outline-none"
+          className="w-full bg-transparent text-base focus:outline-none"
         />
       </label>
       <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
@@ -84,7 +84,7 @@ function SelectorDescuento({ descuento, setDescuento, subtotal }) {
           value={descuento.tipo}
           onChange={(e) => cambiarTipo(e.target.value)}
           aria-label="Tipo de descuento"
-          className="min-w-0 flex-1 rounded-xl border-0 bg-white px-3 py-2.5 text-sm ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
+          className="min-w-0 flex-1 rounded-xl border-0 bg-white px-3 py-2.5 text-base ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
         >
           <option value="ninguno">Sin descuento</option>
           <option value="porcentaje">Porcentaje (%)</option>
@@ -99,7 +99,7 @@ function SelectorDescuento({ descuento, setDescuento, subtotal }) {
             onChange={(e) => setDescuento({ ...descuento, valor: e.target.value })}
             placeholder={descuento.tipo === 'porcentaje' ? '10' : '5000'}
             aria-label="Valor del descuento"
-            className="w-28 rounded-xl border-0 bg-white px-3 py-2.5 text-right font-display text-sm ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
+            className="w-28 rounded-xl border-0 bg-white px-3 py-2.5 text-right font-display text-base ring-1 ring-espresso/10 focus:outline-none focus:ring-2 focus:ring-sage-500"
           />
         )}
       </div>

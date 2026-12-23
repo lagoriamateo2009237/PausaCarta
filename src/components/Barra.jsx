@@ -41,7 +41,7 @@ export default function Barra({ q, setQ }) {
             onChange={(e) => setQ(e.target.value)}
             placeholder="¿Qué te provoca? Buscá matcha, cookie, waffle…"
             aria-label="Buscar en la carta"
-            className="w-full bg-transparent text-sm text-espresso placeholder:text-espresso/35 focus:outline-none"
+            className="w-full bg-transparent text-base text-espresso placeholder:text-espresso/35 focus:outline-none"
           />
           {q && (
             <motion.button

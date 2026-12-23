@@ -57,26 +57,26 @@ function SelectorProductos({ mesa, agregar, quitar }) {
       </div>
       <div className="mt-3 max-h-72 overflow-y-auto overflow-x-clip rounded-2xl bg-papel/55 p-1.5 ring-1 ring-espresso/5">
         {lista.map((i) => (
-          <div key={i.nombre} className="flex items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-white">
+          <div key={i.nombre} className="flex items-center gap-2.5 rounded-xl px-2 py-2 transition hover:bg-white sm:px-2.5">
             {i.img ? (
               <img src={i.img} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
             ) : (
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sage-100 font-display text-xs text-sage-600">P</span>
             )}
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 pr-1">
               <p className="truncate text-sm font-medium text-espresso">{i.nombre}</p>
               <p className="text-[11px] text-carbon/50">{fmtPrecio(i.precio)}</p>
             </div>
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="ml-auto flex shrink-0 items-center gap-1">
               {cant(i.nombre) > 0 && (
                 <>
-                  <button onClick={() => quitar(i.nombre)} aria-label={`quitar ${i.nombre}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-espresso ring-1 ring-espresso/15 shadow-sm transition hover:bg-sage-100 active:bg-sage-200">
+                  <button onClick={() => quitar(i.nombre)} aria-label={`quitar ${i.nombre}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-espresso ring-1 ring-espresso/15 shadow-sm transition hover:bg-sage-100 active:bg-sage-200">
                     <IconoMenos />
                   </button>
-                  <span className="w-6 shrink-0 text-center font-display text-sm font-semibold tabular-nums text-espresso">{cant(i.nombre)}</span>
+                  <span className="w-5 shrink-0 text-center font-display text-sm font-semibold tabular-nums text-espresso">{cant(i.nombre)}</span>
                 </>
               )}
-              <motion.button whileTap={{ scale: 0.9 }} onClick={() => agregar(i.nombre, i.precio)} aria-label={`agregar ${i.nombre}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-700 text-crema shadow-sm transition hover:bg-sage-600 active:bg-sage-800">
+              <motion.button whileTap={{ scale: 0.9 }} onClick={() => agregar(i.nombre, i.precio)} aria-label={`agregar ${i.nombre}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sage-700 text-crema shadow-sm transition hover:bg-sage-600 active:bg-sage-800">
                 <IconoMas />
               </motion.button>
             </div>
